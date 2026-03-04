@@ -1,0 +1,257 @@
+<html>
+<head>
+	<title>TU WISH FLAVOUR</title>
+	<style>
+		/* =========================================
+		   สไตล์ดั้งเดิมของเว็บไซต์
+		   ========================================= */
+		a:link {
+			color: black;
+			background-color: transparent;
+			text-decoration: none;
+		}
+		a:visited {
+			color: black;
+			background-color: transparent;
+			text-decoration: none;
+		}
+		a:hover{
+			color:red;
+			background-color:transparent;
+			text-decoration:none;
+		}
+		p{
+			text-align:justify;
+			font-family:bookman old style;
+			margin-top: 25px;
+			margin-bottom: 12px;
+			margin-left: 10px;
+			margin-right: 10px;
+		}
+		body p, body h1, body h2, body h3, body h4, body h5 {
+			line-height: 1.8;
+		}
+		body a {
+			line-height: 2;
+		}
+
+		/* =========================================
+		   สไตล์สำหรับ Smart Exercise Recommender
+		   ========================================= */
+		.calculator-wrapper {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			padding: 40px 20px;
+		}
+
+		.recommender-container {
+			background-color: white;
+			padding: 30px;
+			border-radius: 15px;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+			max-width: 500px;
+			width: 100%;
+			margin: 0 auto; /* ทำให้กล่องอยู่กึ่งกลาง */
+			box-sizing: border-box;
+		}
+
+		.recommender-container h2 {
+			text-align: center;
+			color: #2c3e50;
+			margin-top: 0;
+		}
+
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		.form-group label {
+			display: block;
+			margin-bottom: 8px;
+			color: #34495e;
+			font-weight: bold;
+		}
+
+		.recommender-container select {
+			width: 100%;
+			padding: 12px;
+			border: 2px solid #bdc3c7;
+			border-radius: 8px;
+			font-size: 16px;
+			outline: none;
+			cursor: pointer;
+			transition: border-color 0.3s;
+			box-sizing: border-box;
+		}
+
+		.recommender-container select:focus {
+			border-color: #3498db;
+		}
+
+		.recommender-container button {
+			width: 100%;
+			padding: 15px;
+			background-color: #3498db;
+			color: white;
+			border: none;
+			border-radius: 8px;
+			font-size: 18px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: background-color 0.3s;
+			margin-top: 10px;
+		}
+
+		.recommender-container button:hover {
+			background-color: #2980b9;
+		}
+
+		.result-box {
+			margin-top: 25px;
+			padding: 20px;
+			background-color: #e8f6f3;
+			border-left: 6px solid #1abc9c;
+			border-radius: 8px;
+			display: none; /* ซ่อนไว้ก่อนจนกว่าจะกดปุ่ม */
+		}
+
+		.result-title {
+			color: #16a085;
+			margin-top: 0;
+			font-size: 20px;
+		}
+
+		.result-content {
+			color: #2c3e50;
+			line-height: 1.6;
+		}
+	</style>
+</head>
+<body bgcolor="#F5B7B1">
+  <table border="1" bordercolor="#85C1E9" width="1080" height="100%" align="center" cellspacing="0" bgcolor="#FDEDEC">
+	<tr>
+		<td colspan="3" width="1080" height="200" bgcolor="white"> <img src="logo.png" width="1080" height="200"> </td>
+	</tr>
+	<tr>
+		<td colspan="3" width="1080" height="5%" bgcolor="#DCFF96">
+			<center>
+			<a href="home.html">home</a>
+			</center>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="3" width="1080" valign="top">
+			
+			<div class="calculator-wrapper">
+				<div class="recommender-container">
+					<h2>🏋️ โปรแกรมออกกำลังกายของคุณ</h2>
+					
+					<div class="form-group">
+						<label>1. ช่วงอายุของคุณ</label>
+						<select id="userAge">
+							<option value="" disabled selected>-- เลือกช่วงอายุ --</option>
+							<option value="young">15 - 30 ปี</option>
+							<option value="adult">31 - 50 ปี</option>
+							<option value="senior">50 ปีขึ้นไป</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label>2. ส่วนที่ต้องการพัฒนา</label>
+						<select id="userTarget">
+							<option value="" disabled selected>-- เลือกส่วนของร่างกาย --</option>
+							<option value="legs">ช่วงล่าง / ขา</option>
+							<option value="abs">หน้าท้อง / แกนกลางลำตัว</option>
+							<option value="fullbody">ลดไขมัน / ทุกส่วน</option>
+							<option value="arm">แขน</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label>3. เวลาที่มีในวันนี้</label>
+						<select id="userTime">
+							<option value="" disabled selected>-- เลือกเวลา --</option>
+							<option value="15">15 นาที</option>
+							<option value="30">30 นาที</option>
+							<option value="60">1 ชั่วโมง</option>
+							<option value="90">1 ชั่วโมงครึ่ง</option>
+						</select>
+					</div>
+
+					<button onclick="getRecommendation()">จัดตารางให้ฉันเลย!</button>
+
+					<div class="result-box" id="resultBox">
+						<h3 class="result-title" id="showTitle">กำลังประมวลผล...</h3>
+						<div class="result-content" id="showContent">
+							</div>
+					</div>
+				</div>
+			</div>
+
+			<script>
+				const exerciseDatabase = {
+					// กรณี: อายุ 50+ / เน้นขา / เวลา 30 นาที
+					"senior_legs_30": {
+						title: "โปรแกรมเสริมความแข็งแรงขา30 นาที",
+						detail: "วัยนี้ต้องระวังข้อเข่าครับ แนะนำให้ทำท่าที่ไม่กระแทกแรง:<br><br>1. เดินเร็วสลับเดินช้า (10 นาที)<br>2. นั่งเก้าอี้แล้วลุกขึ้นยืน (Chair Squats) 3 เซ็ต เซ็ตละ 10 ครั้ง<br>3. ยืนเขย่งปลายเท้า 3 เซ็ต เซ็ตละ 15 ครั้ง<br>4. ยืดเหยียดกล้ามเนื้อขา (5 นาที)"
+					},
+					// กรณี: อายุ 15-30 / เน้นหน้าท้อง / เวลา 15 นาที
+					"young_abs_15": {
+						title: "🔥 ระเบิดหน้าท้อง 15 นาทีฉบับเร่งด่วน",
+						detail: "ไม่ต้องใช้อุปกรณ์ ทำต่อเนื่องท่าละ 45 วินาที พัก 15 วินาที:<br><br>- Plank (แพลงก์)<br>- Crunch (ครันช์)<br>- Bicycle Crunches<br>- Leg Raises<br>วนให้ครบ 3 รอบครับ!"
+					},
+					// กรณี: อายุ 31-50 / เน้นทุกส่วน / เวลา 60 นาที
+					"adult_fullbody_60": {
+						title: "โปรแกรมฟิตทุกส่วน สำหรับคนวัยทำงาน 1 ชม.",
+						detail: "มีเวลาเยอะ จัดเต็มไปเลยครับ:<br><br>1. วอร์มอัพ (10 นาที)<br>2. วงจรเวทเทรนนิ่ง (วิดพื้น, สควอท, ดึงข้อ) วนไป 30 นาที<br>3. คาร์ดิโอ (วิ่งเหยาะๆ หรือปั่นจักรยาน) 15 นาที<br>4. ยืดเหยียด (5 นาที)"
+					},
+					"senior_fullbody_15": {
+						title: "123456",
+						detail: "testtest)"
+					},
+					"young_arm_90": {
+						title: "7890",
+						detail: "testtesttest"
+					}
+				};
+
+				function getRecommendation() {
+					const age = document.getElementById('userAge').value;
+					const target = document.getElementById('userTarget').value;
+					const time = document.getElementById('userTime').value;
+
+					if (!age || !target || !time) {
+						alert("กรุณาเลือกข้อมูลให้ครบทั้ง 3 ช่องครับ!");
+						return;
+					}
+
+					const searchKey = age + "_" + target + "_" + time;
+					const resultData = exerciseDatabase[searchKey];
+
+					const resultBox = document.getElementById('resultBox');
+					const showTitle = document.getElementById('showTitle');
+					const showContent = document.getElementById('showContent');
+
+					if (resultData) {
+						showTitle.innerHTML = resultData.title;
+						showContent.innerHTML = resultData.detail;
+					} else {
+						showTitle.innerHTML = "no info";
+						showContent.innerHTML = "no info;/";
+					}
+
+					resultBox.style.display = 'block';
+				}
+
+				function getThaiTarget(targetValue) {
+					if (targetValue === 'legs') return 'ช่วงล่างและขา';
+					if (targetValue === 'abs') return 'หน้าท้อง';
+					if (targetValue === 'fullbody') return 'ทุกส่วนของร่างกาย';
+					return targetValue;
+				}
+			</script>
+
+		</td>
+	</tr>
+  </table>
+</body>
+</html>

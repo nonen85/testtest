@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TU WISH FLAVOUR</title>
+    <style>
+        /* สไตล์ดั้งเดิมของคุณ */
+        a:link {
+            color: black;
+            background-color: transparent;
+            text-decoration: none;
+        }
+        a:visited {
+            color: black;
+            background-color: transparent;
+            text-decoration: none;
+        }
+        a:hover{
+            color:red;
+            background-color:transparent;
+            text-decoration:none;
+        }
+        p{
+            text-align:justify;
+            font-family:bookman old style;
+        }
+        body p, body h1, body h2, body h3, body h4, body h5 {
+            line-height: 1.8;
+        }
+        body a {
+            line-height: 2;
+        }
+        p {
+            margin-top: 25px;
+            margin-bottom: 12px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        /* สไตล์ของเครื่องคำนวณ - ปรับปรุงเพื่อให้อยู่ตรงกลาง */
+        body {
+            /* เก็บ background color เดิมของคุณไว้ */
+            background-color: #F5B7B1;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* เพิ่มคลาสใหม่เพื่อจัดการ layout ของเครื่องคำนวณให้อยู่ตรงกลาง */
+        .calculator-wrapper {
+            display: flex;
+            justify-content: center; /* จัดให้อยู่ตรงกลางแนวนอน */
+            align-items: center;     /* จัดให้อยู่ตรงกลางแนวตั้ง */
+            padding: 40px 20px;      /* เพิ่มพื้นที่ว่างรอบๆ */
+        }
+
+        .calculator-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            /* เอา font-family มาใส่ที่นี่แทนเพื่อไม่ให้กระทบทั้งเว็บ */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .calculator-card h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+            font-weight: bold;
+        }
+        .calculator-card input[type="number"], 
+        .calculator-card select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .gender-group {
+            display: flex;
+            gap: 15px;
+        }
+        .calculator-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .calculator-card button:hover {
+            background-color: #2ecc71;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f8f5;
+            border-left: 5px solid #27ae60;
+            border-radius: 4px;
+            display: none;
+        }
+        .result-box h3 {
+            margin: 0 0 10px 0;
+            color: #27ae60;
+        }
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .note {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+  <table border="1" bordercolor="#85C1E9" width="1080" align="center" cellspacing="0" bgcolor="#FDEDEC">
+    <tr>
+        <td colspan="3" width="1080" height="200" bgcolor="white"> 
+            <img src="logo.png" width="1080" height="200" alt="Logo"> 
+        </td>
+    </tr>
+	<tr>
+		<td colspan="3" width="1080" height="5%" bgcolor="#DCFF96">
+			<center>
+			<a href="home.html">home</a>
+			</center>
+		</td>
+    </tr>
+    <tr>
+        <td colspan="3" width="1080" valign="top">
+            
+            <div class="calculator-wrapper">
+                <div class="calculator-card">
+                    <h2>คำนวณแคลอรี่ต่อวัน</h2>
+                    
+                    <div class="form-group">
+                        <label>เพศ</label>
+                        <div class="gender-group">
+                            <label><input type="radio" name="gender" value="male" checked> ชาย</label>
+                            <label><input type="radio" name="gender" value="female"> หญิง</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">อายุ (ปี)</label>
+                        <input type="number" id="age" placeholder="เช่น 25" min="15" max="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">น้ำหนัก (กิโลกรัม)</label>
+                        <input type="number" id="weight" placeholder="เช่น 65" min="30" max="300">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">ส่วนสูง (เซนติเมตร)</label>
+                        <input type="number" id="height" placeholder="เช่น 170" min="100" max="250">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity">ระดับกิจกรรม</label>
+                        <select id="activity">
+                            <option value="1.2">นั่งทำงานอยู่กับที่ / ไม่ค่อยออกกำลังกาย</option>
+                            <option value="1.375">ออกกำลังกายเบาๆ (1-3 วัน/สัปดาห์)</option>
+                            <option value="1.55">ออกกำลังกายปานกลาง (3-5 วัน/สัปดาห์)</option>
+                            <option value="1.725">ออกกำลังกายหนัก (6-7 วัน/สัปดาห์)</option>
+                            <option value="1.9">ออกกำลังกายหนักมาก / ทำงานใช้แรงงาน</option>
+                        </select>
+                    </div>
+
+                    <button onclick="calculateCalories()">คำนวณเลย</button>
+
+                    <div class="result-box" id="resultBox">
+                        <h3>ผลการคำนวณของคุณ:</h3>
+                        <p>พลังงานพื้นฐานเพื่อมีชีวิต (BMR): <br><span class="result-value" id="bmrResult">0</span> kcal</p>
+                        <p>พลังงานที่ใช้ทั้งหมดต่อวัน (TDEE): <br><span class="result-value" id="tdeeResult">0</span> kcal</p>
+                        <p class="note">* เพื่อรักษาน้ำหนักให้คงที่ ควรกินให้ได้เท่ากับค่า TDEE <br>* หากต้องการลดน้ำหนัก ให้กินน้อยกว่า TDEE ประมาณ 300-500 kcal</p>
+                    </div>
+                </div>
+            </div> </td>
+    </tr>
+  </table>
+
+    <script>
+        function calculateCalories() {
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const age = parseFloat(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+
+            if (!age || !weight || !height) {
+                alert("กรุณากรอกข้อมูล อายุ น้ำหนัก และส่วนสูงให้ครบถ้วนครับ!");
+                return;
+            }
+
+            let bmr = 0;
+
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            const tdee = bmr * activity;
+
+            document.getElementById('bmrResult').innerText = Math.round(bmr).toLocaleString();
+            document.getElementById('tdeeResult').innerText = Math.round(tdee).toLocaleString();
+            
+            document.getElementById('resultBox').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

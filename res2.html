@@ -1,0 +1,290 @@
+<html>
+<head>
+	<title>TU WISH FLAVOUR</title>
+	<style>
+        /* --- สไตล์ของเมนูและหน้าเว็บหลัก --- */
+		a:link, a:visited {
+			color: black;
+			background-color: transparent;
+			text-decoration: none;
+		}
+		a:hover {
+			color: red;
+			background-color: transparent;
+			text-decoration: none;
+		}
+		p {
+			text-align: justify;
+			font-family: bookman old style;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            margin-left: 10px;
+            margin-right: 10px;
+		}
+		body p, body h1, body h2, body h3, body h4, body h5 {
+		    line-height: 1.8;
+		}
+		body a {
+		    line-height: 2;
+		}
+
+        /* --- สไตล์ของเครื่องคำนวณอาหาร --- */
+        .calculator-wrapper {
+            /* กำหนดฟอนต์เฉพาะส่วนนี้ จะได้ไม่กระทบทั้งเว็บ */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 800px;
+            width: 100%;
+            /* พระเอกที่ทำให้กล่องอยู่ตรงกลางคือบรรทัดนี้ครับ! */
+            margin: 0 auto; 
+            box-sizing: border-box; /* ป้องกันไม่ให้กล่องล้นขอบจอ */
+        }
+        
+        .container h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        /* ตะแกรงใส่เมนูอาหาร (Grid) */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* กล่องเมนูอาหารแต่ละอัน */
+        .food-card {
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background-color: white;
+        }
+        
+        /* เมื่อกล่องถูกเลือก */
+        .food-card.selected {
+            border-color: #27ae60;
+            background-color: #eafaf1;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+        }
+
+        /* รูปภาพอาหาร */
+        .food-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        /* ข้อมูลในกล่อง */
+        .food-info {
+            padding: 15px;
+            text-align: center;
+        }
+        .food-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #34495e;
+            margin: 0 0 5px 0;
+            display: block; 
+        }
+        .food-cal {
+            color: #e67e22;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* ซ่อน Checkbox ปกติไว้ */
+        .food-checkbox {
+            display: none;
+        }
+
+        /* เครื่องหมายถูกเมื่อเลือก */
+        .check-mark {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #27ae60;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .food-card.selected .check-mark {
+            opacity: 1;
+        }
+
+        /* แถบแสดงผลรวมด้านล่าง */
+        .summary-bar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .summary-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .total-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f1c40f;
+        }
+	</style>
+</head>
+<body bgcolor="#F5B7B1">
+  <table border="1" bordercolor="#85C1E9" width="1080" height="100%" align="center" cellspacing="0" bgcolor="#FDEDEC">
+	<tr>
+		<td colspan="3" width="1080" height="200" bgcolor="white"> <img src="logo.png" width="1080" height="200"> </td>
+	</tr>
+	<tr>
+		<td colspan="3" width="1080" height="5%" bgcolor="#DCFF96">
+			<center>
+			<a href="home.html">home</a>
+			</center>
+		</td>
+    	</tr>
+	<tr>
+		<td colspan="3" width="1080" height="5%" bgcolor="#B3D5FF">
+			<center>
+			<a href="res1.html">โรงอาหาร 1 ||</a>
+			<a href="res2.html">โรงอาหาร 2 ||</a>
+			<a href="res3.html">โรงอาหาร 3</a>
+			</center>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="3" width="1080" valign="top">
+            
+            <div class="calculator-wrapper">
+                <div class="container">
+                    <h2>🍽️ มื้อนี้กี่แคลอรี่?</h2>
+                    <p class="subtitle">คลิกเลือกเมนูอาหารที่คุณทานในมื้อนี้ เพื่อคำนวณพลังงานรวม</p>
+
+                    <div class="food-grid">
+                        
+                        <label class="food-card">
+                <input type="checkbox" class="food-checkbox" value="25">
+                <div class="check-mark">✓</div>
+                <img src="https://images.unotoee1ca9d44906?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ข้าวสวย" class="food-img">
+                <div class="food-info">
+                    <span class="food-name"> กาแฟ</span>
+                    <span class="food-cal">25 kcal</span>
+                </div>
+            </label>
+
+            <label class="food-card">
+                <input type="checkbox" class="food-checkbox" value="16">
+                <div class="check-mark">✓</div>
+                <img src="https://images.unsto=format&fit=crop&w=500&q=60" alt="ไข่ดาว" class="food-img">
+                <div class="food-info">
+                    <span class="food-name">ชาเย็น</span>
+                    <span class="food-cal">16 kcal</span>
+                </div>
+            </label>
+
+            <label class="food-card">
+                <input type="checkbox" class="food-checkbox" value="20">
+                <div class="check-mark">✓</div>
+                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8dd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ไก่ย่าง" class="food-img">
+                <div class="food-info">
+                    <span class="food-name">โกโก้เย็น</span>
+                    <span class="food-cal">20 kcal</span>
+                </div>
+            </label>
+
+            <label class="food-card">
+                <input type="checkbox" class="food-checkbox" value="45">
+                <div class="check-mark">✓</div>
+                <img src="https://images.unsplash.com/photo-1626804475297-41609ea141eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="กะเพราหมูสับ" class="food-img">
+                <div class="food-info">
+                    <span class="food-name">นมเย็น</span>
+                    <span class="food-cal">45 kcal</span>
+                </div>
+            </label>
+	 <label class="food-card">
+                <input type="checkbox" class="food-checkbox" value="33">
+                <div class="check-mark">✓</div>
+                <img src="https://images.unsplash.com/photo-1558855567-1a3af1b7c897?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ชานมไข่มุก" class="food-img">
+                <div class="food-info">
+                    <span class="food-name">ชาดำ</span>
+                    <span class="food-cal">33 kcal</span>
+                </div>
+            </label>
+            <label class="food-card">
+                <input type="checkbox" class="food-checkbox" value="50">
+                <div class="check-mark">✓</div>
+                <img src="https://images.unsplash.com/photo-1558855567-1a3af1b7c897?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="ชานมไข่มุก" class="food-img">
+                <div class="food-info">
+                    <span class="food-name">ชานมไข่มุก (1 แก้ว)</span>
+                    <span class="food-cal">50 kcal</span>
+                </div>
+            </label>
+                    </div>
+
+                    <div class="summary-bar">
+                        <div class="summary-title">พลังงานรวมทั้งหมด:</div>
+                        <div><span class="total-number" id="totalCalories">0</span> kcal</div>
+                    </div>
+                </div>
+            </div>
+
+		</td>
+	</tr>
+  </table>
+
+    <script>
+        // JavaScript คงเดิม เพราะทำงานได้ดีอยู่แล้ว
+        const checkboxes = document.querySelectorAll('.food-checkbox');
+        const totalDisplay = document.getElementById('totalCalories');
+
+        function calculateTotal() {
+            let total = 0;
+            
+            checkboxes.forEach(function(box) {
+                if (box.checked) {
+                    total += parseInt(box.value);
+                    box.closest('.food-card').classList.add('selected');
+                } else {
+                    box.closest('.food-card').classList.remove('selected');
+                }
+            });
+
+            totalDisplay.innerText = total.toLocaleString(); 
+        }
+
+        checkboxes.forEach(function(box) {
+            box.addEventListener('change', calculateTotal);
+        });
+    </script>
+
+</body>
+</html>
